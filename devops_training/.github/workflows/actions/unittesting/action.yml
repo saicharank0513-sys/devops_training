@@ -1,0 +1,7 @@
+name: Unit Tests
+description: Simple unittest action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "I am doing unittesting"

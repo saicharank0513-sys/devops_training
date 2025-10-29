@@ -1,0 +1,44 @@
+name: App CI (Reusable)
+
+on:
+  workflow_call:   # <-- makes this workflow reusable from other repos
+    inputs:
+      run-scope:
+        description: "Optional label to print"
+        required: false
+        default: "default"
+    secrets:
+      # optional if you ever need secrets from the caller
+      EXAMPLE_TOKEN:
+        required: false
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SAST (echo)
+        uses: ./.github/actions/sast
+
+  coverage:
+    runs-on: ubuntu-latest
+    needs: sast
+    steps:
+      - uses: actions/checkout@v4
+      - name: SonarQube (echo)
+        uses: ./.github/actions/sonarqube
+
+  unittest:
+    runs-on: ubuntu-latest
+    needs: coverage
+    steps:
+      - uses: actions/checkout@v4
+      - name: UnitTest (echo)
+        uses: ./.github/actions/unittest
+
+  summary:
+    runs-on: ubuntu-latest
+    needs: [unittest]
+    steps:
+      - name: Print input (optional)
+        run: echo "Run scope: ${{ inputs.run-scope }}"

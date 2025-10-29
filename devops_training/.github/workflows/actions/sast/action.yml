@@ -1,0 +1,7 @@
+name: SAST Scan
+description: Simple SAST action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "I am doing SAST scan"

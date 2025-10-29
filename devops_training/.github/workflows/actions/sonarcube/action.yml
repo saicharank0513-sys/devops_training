@@ -1,0 +1,7 @@
+name: SonarQube Coverage
+description: Simple SonarQube coverage action
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "I am doing code coverage scan"
